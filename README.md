@@ -43,10 +43,10 @@ The MCP endpoint is now at `http://localhost:5000/mcp`, and `http://localhost:50
 how many tools are loaded:
 
 ```json
-{"status":"ok","tools":6}
+{"status":"ok","tools":13}
 ```
 
-The sample services in `services/` ship with `enabled: false`, except `ndff`. Set
+The sample services in `services/` ship with `enabled: false`, except `ndff` and `datetime`. Set
 `enabled: true` in a service's `config.yml` to load it; see [Included services](#included-services).
 
 ## Running the server
@@ -212,6 +212,7 @@ The [configuration reference](docs/configuration.md) covers everything. In short
 | Folder | API | Auth | Tools | Enabled |
 |---|---|---|---|---|
 | `ndff` | [NDFF GeoJSON API](https://ndff-api.fabiandingemans.nl/openapi.json): Dutch nature observations (Breda/Tilburg) | none | search observations, get observation, heatmap, list species, list filter values, statistics | yes |
+| `datetime` | [timeapi.io](https://timeapi.io/swagger/index.html) date and time | none | current time by time zone or coordinates, UTC time, Unix timestamp, time zone and DST details, list time zones | yes |
 | `openmeteo` | [Open-Meteo](https://open-meteo.com) weather | none | current weather, daily forecast, hourly forecast | no |
 | `geocoding` | [Open-Meteo geocoding](https://open-meteo.com/en/docs/geocoding-api) | none | place search (name to coordinates) | no |
 | `github` | [GitHub REST API](https://docs.github.com/en/rest) | bearer token from `.env` | who am I, search repositories, get repository, list issues, create issue | no |
