@@ -1,0 +1,9 @@
+title: Get statistics
+description: |
+  Totals for the whole data set: number of observations and species, bounding box,
+  observations per species group (soortgroep) and per month.
+method: GET
+path: /stats
+
+response:
+  omit: [coverage]                # large outline polygon of the covered area

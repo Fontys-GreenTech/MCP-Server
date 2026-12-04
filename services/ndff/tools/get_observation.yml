@@ -1,0 +1,17 @@
+title: Get observation
+description: |
+  One observation as a GeoJSON Feature, with all properties and the location polygon
+  (WGS84 lon/lat coordinates). Look up the Identiteit with ndff_search_observations.
+method: GET
+path: /features/{identiteit}
+
+params:
+  - name: identiteit
+    in: path
+    type: string
+    pattern: "^[A-Za-z0-9_-]+$"
+    description: The observation's "Identiteit" value
+
+errors:
+  messages:
+    "404": No observation with this Identiteit.

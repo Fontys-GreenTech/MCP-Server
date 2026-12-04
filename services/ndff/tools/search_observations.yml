@@ -1,0 +1,83 @@
+title: Search observations
+description: |
+  Search nature observations. All filters are combined with AND. Returns the observation
+  properties (species, period, grid square, count, status, ...) without geometry; use
+  ndff_get_observation with an Identiteit for the exact location polygon.
+  Results are paged: the response says how many matched and which offset to use next.
+method: GET
+path: /features
+examples:
+  - arguments: { species_search: merel, start: "2024-01-01", end: "2024-12" }
+    description: Blackbird observations in 2024
+  - arguments: { soortgroep: Vleermuizen, lat: 51.585, lon: 5.06 }
+    description: Bat observations whose area contains a point in Tilburg
+
+params:
+
+  - name: species_search
+    in: query
+    api_name: q
+    type: string
+    min_length: 2
+    description: Case-insensitive substring of the Dutch or scientific species name, e.g. "merel" or "turdus"
+  - name: start
+    in: query
+    type: string
+    pattern: "^\\d{4}(-\\d{2}(-\\d{2}(T[0-9:]+)?)?)?$"
+    description: Observed on/after this ISO date or datetime, e.g. 2024-05-01
+  - name: end
+    in: query
+    type: string
+    pattern: "^\\d{4}(-\\d{2}(-\\d{2}(T[0-9:]+)?)?)?$"
+    description: Observed on/before this ISO date or datetime; prefix match, so 2024-06 means through June 2024
+  - name: bbox
+    in: query
+    type: string
+    pattern: "^-?\\d+(\\.\\d+)?(,-?\\d+(\\.\\d+)?){3}$"
+    description: "Bounding box minLon,minLat,maxLon,maxLat (WGS84), e.g. 5.00,51.53,5.12,51.60"
+  - name: blurred
+    in: query
+    type: boolean
+    description: false = only precisely located observations; true = only blurred (vervaagde) ones; omit for both
+  - { name: soortgroep, in: query, type: string, description: "Species group (exact), e.g. Vogels, Vaatplanten, Dagvlinders, Vleermuizen" }
+  - { name: naam_soort, in: query, type: string, description: "Dutch species name (exact), e.g. Merel" }
+  - { name: wetenschappelijke_naam, in: query, type: string, description: "Scientific name (exact), e.g. Turdus merula" }
+  - { name: hoknummer, in: query, type: string, description: "Grid square, e.g. \"125 - 395\"" }
+  - { name: telonderwerp, in: query, type: string, description: "What was counted (exact), e.g. territorium" }
+  - { name: beleidsstatus, in: query, type: string, description: "Protection/policy status (exact), e.g. \"Ow - Vogelrichtlijn\"" }
+  - { name: bronhouder, in: query, type: string, description: Data owner (exact) }
+  - { name: protocol, in: query, type: string, description: Survey protocol (exact) }
+  - { name: stadium, in: query, type: string, description: Life stage (exact) }
+  - { name: sekse, in: query, type: string, description: Sex (exact) }
+  - { name: gedrag, in: query, type: string, description: Behaviour (exact) }
+  - { name: determinatiemethode, in: query, type: string, description: Identification method (exact) }
+  - { name: oorsprong, in: query, type: string, description: Origin (exact) }
+  - { name: vervaging, in: query, type: string, description: Blurring level (exact) }
+  - name: lat
+    in: query
+    type: number
+    minimum: -90
+    maximum: 90
+    description: With lon, only observations whose area contains this point (WGS84)
+  - name: lon
+    in: query
+    type: number
+    minimum: -180
+    maximum: 180
+    description: With lat, only observations whose area contains this point (WGS84)
+
+pagination:
+  type: offset
+  offset_param: offset
+  limit_param: limit
+  default_limit: 25
+  max_limit: 40                   # the API allows 10000; ~500 chars per observation keeps a page readable
+  total_path: $.numberMatched
+
+response:
+  select: $.features[*].properties
+  pick: [Identiteit, Soortgroep, Naam soort, Wetenschappelijke naam, Periode start, Periode stop,
+         Hoknummer, Hok grootte, Aantal, Telonderwerp, Stadium, Sekse, Gedrag, Biotoop,
+         Beleidsstatus, Vervaging, Bronhouder]
+  empty_message: No observations match these filters (or the offset is past the last match).
+  max_chars_to_model: 25000

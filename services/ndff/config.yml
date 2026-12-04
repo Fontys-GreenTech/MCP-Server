@@ -1,0 +1,60 @@
+# NDFF GeoJSON API — read-only Dutch nature observations (NDFF = Nationale Databank Flora en Fauna).
+# Spec: https://ndff-api.fabiandingemans.nl/openapi.json
+config_version: 1
+name: ndff
+title: NDFF Observations
+description: |
+  About 500,000 nature observations (birds, plants, butterflies, bats, fungi, ...) from the
+  Dutch National Database of Flora and Fauna, covering the area around Breda and Tilburg
+  (roughly lon 4.74–5.32, lat 51.41–51.77), 2022 onwards. Data and filter values are in Dutch:
+  species groups like "Vogels" (birds), "Vaatplanten" (vascular plants), "Dagvlinders" (butterflies);
+  species by Dutch name (e.g. "Merel") or scientific name (e.g. "Turdus merula").
+  Exact-match filters need the exact Dutch value: look them up with ndff_list_values or ndff_list_species first.
+tags: [nature, biodiversity, geo, ndff]
+docs_url: https://ndff-api.fabiandingemans.nl/openapi.json
+
+tools:
+  separator: "_"                  # ndff_search_observations, ndff_get_stats, ...
+
+base_url: https://ndff-api.fabiandingemans.nl
+
+auth:
+  type: none
+
+http:
+  headers:
+    Accept: application/json, application/geo+json
+  timeout:
+    total_ms: 20000
+
+retry:
+  max_attempts: 3
+  on_status: [429, 502, 503, 504]
+
+rate_limit:
+  requests: 120
+  per: minute
+  on_limit: wait
+
+cache:                            # the data set changes rarely
+  enabled: true
+  ttl_s: 3600
+  max_entries: 1000
+
+response:
+  format: json                    # /features answers with application/geo+json
+  max_chars_to_model: 20000
+
+errors:
+  include_body: true              # the API explains errors in {"detail": "..."}
+  messages:
+    "404": Not found.
+    "422": The NDFF API rejected a parameter — see the detail below.
+    "5xx": The NDFF API is having problems, try again later.
+
+security:
+  read_only: true
+
+logging:
+  level: info
+  log_requests: true

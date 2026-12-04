@@ -1,0 +1,20 @@
+title: List filter values
+description: |
+  Distinct values of one observation property with their counts, most common first.
+  Use it to find the exact Dutch value for the exact-match filters of
+  ndff_search_observations and ndff_observation_heatmap (e.g. soortgroep, beleidsstatus).
+  Long lists (naam_soort, hoknummer) are cut to the top 300.
+method: GET
+path: /values/{field}
+
+params:
+  - name: field
+    in: path
+    type: string
+    enum: [beleidsstatus, biotoop, bronhouder, determinatiemethode, gedrag, hoknummer, naam_soort,
+           oorsprong, protocol, sekse, soortgroep, stadium, substraat, telonderwerp, vervaging,
+           wetenschappelijke_naam]
+    description: Property to list
+
+response:
+  max_items: 300

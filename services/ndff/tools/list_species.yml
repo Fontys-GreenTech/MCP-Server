@@ -1,0 +1,23 @@
+title: List species
+description: |
+  Distinct species with their number of observations, most observed first. Use this to find
+  the exact Dutch (naam_soort) or scientific name before filtering observations.
+method: GET
+path: /species
+examples:
+  - arguments: { soortgroep: Vleermuizen }
+    description: All bat species in the data
+
+params:
+  - { name: soortgroep, in: query, type: string, description: "Species group (exact), e.g. Vogels" }
+  - { name: species_search, in: query, api_name: q, type: string, min_length: 2, description: Substring of the Dutch or scientific name }
+  - name: limit
+    in: query
+    type: integer
+    minimum: 1
+    maximum: 500
+    default: 50
+    description: Maximum number of species
+
+response:
+  empty_message: No species match.
