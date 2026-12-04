@@ -72,7 +72,7 @@ internal static class ResponseFormatter
             if (response.Truncated) text += "\n…[response truncated at max_bytes]";
         }
 
-        if (string.IsNullOrWhiteSpace(text) || text == "null")
+        if (string.IsNullOrWhiteSpace(text) || text is "null" or "[]" or "{}")
             text = settings.EmptyMessage ?? $"Request succeeded (HTTP {response.Status}) with an empty response.";
 
         text = Truncate(text, settings.MaxCharsToModel);

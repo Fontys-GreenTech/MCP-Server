@@ -127,7 +127,7 @@ internal sealed partial class ProxyTool : McpServerTool
             {
                 case "offset":
                 {
-                    var limit = Int(pageArgs[pagination.LimitParam]) ?? pagination.DefaultLimit ?? array.Count;
+                    var limit = Int(Clamp(pageArgs[pagination.LimitParam], pagination.DefaultLimit, pagination.MaxLimit)) ?? array.Count;
                     var offset = (Int(pageArgs[pagination.OffsetParam]) ?? 0) + array.Count;
                     var total = pagination.TotalPath is { } tp ? Int(JsonPath.Select(json, tp)) : null;
                     if (array.Count == 0 || array.Count < limit || (total is not null && offset >= total)) goto done;
@@ -138,7 +138,7 @@ internal sealed partial class ProxyTool : McpServerTool
                 case "page":
                 {
                     var current = Int(pageArgs[pagination.PageParam]) ?? pagination.FirstPage;
-                    var size = Int(pageArgs[pagination.SizeParam]) ?? pagination.DefaultSize;
+                    var size = Int(Clamp(pageArgs[pagination.SizeParam], pagination.DefaultSize, pagination.MaxSize));
                     var totalPages = pagination.TotalPagesPath is { } tpp ? Int(JsonPath.Select(json, tpp)) : null;
                     var lastPageIndex = totalPages is null ? (int?)null : totalPages + pagination.FirstPage - 1;
                     if (array.Count == 0 || (lastPageIndex is not null && current >= lastPageIndex) || (size is not null && array.Count < size)) goto done;
@@ -214,7 +214,7 @@ internal sealed partial class ProxyTool : McpServerTool
             case "offset":
             {
                 var offset = Int(args[pagination.OffsetParam]) ?? 0;
-                var limit = Int(args[pagination.LimitParam]) ?? pagination.DefaultLimit;
+                var limit = Int(Clamp(args[pagination.LimitParam], pagination.DefaultLimit, pagination.MaxLimit)); // what was actually sent
                 var total = pagination.TotalPath is { } tp ? Int(JsonPath.Select(json, tp)) : null;
                 if (limit is null || total is null || offset + limit >= total) return null;
                 return $"Showing {offset}–{offset + limit} of {total}. Call again with {pagination.OffsetParam}={offset + limit} for more.";
