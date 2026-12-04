@@ -1,6 +1,7 @@
 # Open-Meteo weather forecast API — free, no API key needed.
 # Docs: https://open-meteo.com/en/docs
 config_version: 1
+enabled: false
 name: openmeteo
 title: Open-Meteo Weather
 description: |

@@ -1,6 +1,7 @@
 # Open-Meteo geocoding API — free, no API key needed.
 # Docs: https://open-meteo.com/en/docs/geocoding-api
 config_version: 1
+enabled: false
 name: geocoding
 title: Open-Meteo Geocoding
 description: |

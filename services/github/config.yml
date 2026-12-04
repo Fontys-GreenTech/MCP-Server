@@ -1,6 +1,7 @@
 # GitHub REST API — example of an authenticated service (bearer token).
 # Docs: https://docs.github.com/en/rest
 config_version: 1
+enabled: false
 name: github
 title: GitHub
 description: |

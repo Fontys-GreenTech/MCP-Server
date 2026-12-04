@@ -22,7 +22,7 @@ title: Weather API                # (default: name) human-readable display name
 description: |                    # (required) shown to the model; explain WHAT the API is for
   Current weather data and weather alerts for cities worldwide.
   Use this for any question about the weather right now.
-enabled: true                     # (default true) false = load nothing from this folder
+enabled: false                    # (default true) false = load nothing from this folder
 tags: [weather, external]         # (default []) free labels for filtering/grouping
 owner: team-greentech             # (optional) who maintains this config
 docs_url: https://api.example-weather.com/docs   # (optional) link for humans
