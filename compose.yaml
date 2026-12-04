@@ -9,5 +9,5 @@ services:
     environment:
       MCP_SERVICES_PATH: /services
     volumes:
-      # One folder per service; edits are hot-reloaded while the container runs.
-      - ./ServiceConfigExample:/services/weather:ro
+      # One folder per service (including their .env files); edits are hot-reloaded while the container runs.
+      - ./services:/services:ro
