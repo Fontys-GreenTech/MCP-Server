@@ -1,0 +1,6 @@
+title: Get current Unix timestamp
+description: |
+  The current Unix timestamp in milliseconds since 1970-01-01T00:00:00Z
+  (divide by 1000 for seconds).
+method: GET
+path: /time/current/unix_ms                 # /unix (seconds) currently answers 502 upstream

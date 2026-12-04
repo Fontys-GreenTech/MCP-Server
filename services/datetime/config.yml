@@ -1,0 +1,41 @@
+# timeapi.io — free date/time and time zone API, no API key needed.
+# Spec: https://timeapi.io/swagger/v1/swagger.json
+config_version: 1
+enabled: true
+name: datetime
+title: Date and time
+description: |
+  The current date and time anywhere in the world, and time zone details such as the UTC offset
+  and daylight saving time (DST) transitions. Time zones are IANA names like "Europe/Amsterdam".
+tags: [time, timezone, external, free]
+docs_url: https://timeapi.io/swagger/index.html
+
+tools:
+  separator: "_"                  # datetime_get_current_time, ...
+
+base_url: https://timeapi.io/api/v1
+
+auth:
+  type: none
+
+http:
+  headers:
+    Accept: application/json
+  timeout:
+    total_ms: 10000
+
+retry:
+  max_attempts: 3
+  on_status: [429, 502, 503, 504]
+
+cache:                            # times must be live: only list_timezones turns the cache on
+  enabled: false
+
+errors:
+  include_body: true              # the API answers "Invalid Timezone" etc. as plain text
+  messages:
+    "400": The API rejected the input — check the time zone name (use datetime_list_timezones) or the coordinates.
+    "5xx": The time API is having problems, try again later.
+
+security:
+  read_only: true

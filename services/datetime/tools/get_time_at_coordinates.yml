@@ -1,0 +1,13 @@
+title: Get current time at coordinates
+description: |
+  The current local date and time, and the time zone, at a latitude/longitude. Useful when you
+  know a place's coordinates (e.g. from geocoding) but not its time zone.
+method: GET
+path: /time/current/coordinate
+examples:
+  - arguments: { latitude: 51.59, longitude: 4.78 }
+    description: Current time in Breda
+
+params:
+  - { name: latitude, in: query, type: number, required: true, minimum: -90, maximum: 90, description: Latitude in decimal degrees }
+  - { name: longitude, in: query, type: number, required: true, minimum: -180, maximum: 180, description: Longitude in decimal degrees }

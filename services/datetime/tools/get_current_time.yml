@@ -1,0 +1,18 @@
+title: Get current time in a time zone
+description: |
+  The current local date, time, weekday and UTC offset in an IANA time zone.
+  Use this when the user asks what time or date it is somewhere.
+method: GET
+path: /time/current/zone
+examples:
+  - arguments: { timezone: Europe/Amsterdam }
+    description: Current time in the Netherlands
+
+params:
+  - name: timezone
+    in: query
+    type: string
+    required: true
+    min_length: 1
+    max_length: 64
+    description: IANA time zone name, e.g. Europe/Amsterdam, America/New_York, Asia/Tokyo, UTC

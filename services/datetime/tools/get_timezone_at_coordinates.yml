@@ -1,0 +1,9 @@
+title: Get time zone at coordinates
+description: |
+  The IANA time zone at a latitude/longitude, with its UTC offsets and DST details.
+method: GET
+path: /timezone/coordinate
+
+params:
+  - { name: latitude, in: query, type: number, required: true, minimum: -90, maximum: 90, description: Latitude in decimal degrees }
+  - { name: longitude, in: query, type: number, required: true, minimum: -180, maximum: 180, description: Longitude in decimal degrees }

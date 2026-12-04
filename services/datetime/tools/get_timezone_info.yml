@@ -1,0 +1,19 @@
+title: Get time zone details
+description: |
+  Details of an IANA time zone: current and standard UTC offset, whether it uses daylight saving
+  time, whether DST is active now, and when the next DST period starts and ends (UTC).
+method: GET
+path: /timezone/zone
+examples:
+  - arguments: { timezone: America/New_York }
+    description: Offsets and DST dates for New York
+
+params:
+  - name: timezone
+    in: query
+    api_name: timeZone
+    type: string
+    required: true
+    min_length: 1
+    max_length: 64
+    description: IANA time zone name, e.g. Europe/Amsterdam

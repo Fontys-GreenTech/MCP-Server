@@ -1,0 +1,9 @@
+title: List time zones
+description: |
+  All valid IANA time zone names (about 600). Use it to find the exact name before calling the
+  other tools, e.g. when a user gives a city that is not itself a zone name.
+method: GET
+path: /timezone/availabletimezones
+
+overrides:
+  cache: { enabled: true, ttl_s: 86400 }   # the list hardly ever changes

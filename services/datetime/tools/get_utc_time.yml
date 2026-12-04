@@ -1,0 +1,4 @@
+title: Get current UTC time
+description: The current date and time in UTC (ISO 8601).
+method: GET
+path: /time/current/utc
