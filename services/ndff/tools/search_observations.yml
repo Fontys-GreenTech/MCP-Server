@@ -1,8 +1,8 @@
 title: Search observations
 description: |
-  Search nature observations. All filters are combined with AND. Returns the observation
-  properties (species, period, grid square, count, status, ...) without geometry; use
-  ndff_get_observation with an Identiteit for the exact location polygon.
+  Search nature observations. All filters are combined with AND. Returns per observation its
+  location polygon (`geometry`, GeoJSON in WGS84, [lon, lat] order) and all its `properties`
+  (species, period, grid square, count, status, ...).
   Results are paged: the response says how many matched and which offset to use next.
 method: GET
 path: /features
@@ -70,14 +70,12 @@ pagination:
   type: offset
   offset_param: offset
   limit_param: limit
-  default_limit: 25
-  max_limit: 40                   # the API allows 10000; ~500 chars per observation keeps a page readable
+  default_limit: 15
+  max_limit: 20                   # the API allows 10000; ~1100 chars per observation keeps a page under max_chars_to_model
   total_path: $.numberMatched
 
 response:
-  select: $.features[*].properties
-  pick: [Identiteit, Soortgroep, Naam soort, Wetenschappelijke naam, Periode start, Periode stop,
-         Hoknummer, Hok grootte, Aantal, Telonderwerp, Stadium, Sekse, Gedrag, Biotoop,
-         Beleidsstatus, Vervaging, Bronhouder]
+  select: $.features[*]
+  pick: [geometry, properties]
   empty_message: No observations match these filters (or the offset is past the last match).
   max_chars_to_model: 25000
